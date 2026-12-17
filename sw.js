@@ -4,7 +4,7 @@
 // tts-worker.js (cache « phraseo-voix-v2 ») et ne passent pas par ici.
 const CACHE = 'phraseo-site-dev'; // version remplacée à chaque déploiement (.github/workflows/pages.yml)
 const CORE = ['./', 'index.html', 'style.css', 'match.js', 'realism.js', 'data.js', 'data-plus.js', 'data-lot2.js', 'data-lot3.js',
-  'courses.js', 'learn.js', 'app.js', 'extras.js', 'tts-worker.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+  'courses.js', 'learn.js', 'app.js', 'extras.js', 'tts-worker.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'signature.jpg'];
 const CDN = /^https:\/\/(cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com)\//;
 
 self.addEventListener('install', e => {

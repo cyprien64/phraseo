@@ -2,6 +2,12 @@
 
 👉 **Accéder au site : https://cyprien64.github.io/phraseo/**
 
+Disposition (la même que le site Aéro Météo) : **barre d'icônes à gauche** (en haut sur téléphone) — Vol de demain,
+Réglages, Parcours, Examen, Défi du jour, Stats, raccourcis VFR / IFR / Tout, Thème, heure UTC ; **panneau Réglages**
+(accueil, gros boutons Situations rares et Remise à niveau, fiches, glossaire, rubriques repliables) ouvert à côté de la
+carte d'exercice sur grand écran, par-dessus ailleurs ; les fenêtres (statistiques, fiches…) s'ouvrent en panneau
+latéral, en feuille du bas sur téléphone. Thème clair façon Apple, thème sombre « cockpit » (ambre).
+
 Site statique d'entraînement à la phraséologie aéronautique, 3 modes :
 - **QCM** — choisir le bon collationnement / la bonne réponse ; les choix faux sont des pièges fabriqués à partir de
   la bonne réponse (chiffres inversés, gauche/droite, élément oublié, indicatif d'un autre avion) ;

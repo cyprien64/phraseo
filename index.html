@@ -2,39 +2,150 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Entraînement Phraséo</title>
   <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#1d4ed8">
+  <meta name="theme-color" content="#0a66d6">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
-  <header class="top">
-    <div>
-      <h1>✈️ Phraséo</h1>
-      <p class="muted">Entraînement radio VFR / IFR · Français / English</p>
+  <!-- Même disposition que le site Aéro Météo : barre d'icônes à gauche (en haut sur téléphone), panneau des réglages, carte d'exercice au centre -->
+  <nav id="topbar" aria-label="Entraînements">
+    <button id="prepaBtn" class="tb-main" title="Série sur le terrain de votre prochain vol : fréquences, point d’entrée, ATIS, TAF, panne radio"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0v5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg><span>Vol de demain</span></button>
+    <button id="panelBtn" class="tb" aria-controls="panel" title="Afficher ou masquer le panneau des réglages"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M16 5v4M4 17h4M12 17h8M10 15v4"/></svg><span>Réglages</span></button>
+    <button id="parcoursBtn" class="tb" title="Parcours progressif : une leçon se débloque après l’autre"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Parcours</span></button>
+    <button id="examBtn" class="tb" title="Examen blanc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5 12 5l10 4.5L12 14zM6 11.3V16c3.5 2.5 8.5 2.5 12 0v-4.7M22 9.5v5"/></svg><span>Examen</span></button>
+    <button id="defiBtn" class="tb" title="Défi du jour"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 16v5M7 4h10v5a5 5 0 0 1-10 0zM7 6H4.5a2.5 2.5 0 0 0 2.6 3.4M17 6h2.5a2.5 2.5 0 0 1-2.6 3.4"/></svg><span>Défi du jour</span></button>
+    <button id="statsBtn" class="tb" title="Mes statistiques"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-4M12 16V7M17 16v-7"/></svg><span>Stats</span></button>
+    <div class="presets" id="presets" role="group" aria-label="Règles de vol">
+      <button data-click="#r-vfr" title="Exercices VFR"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12zM12 14.8a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6z"/></svg>VFR</button>
+      <button data-click="#r-ifr" title="Exercices IFR"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 17.8 8.2 4.9 4.9 0 0 1 17 18Z"/></svg>IFR</button>
+      <button data-click="#r-all" title="Exercices VFR et IFR"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5zM2 13l10 5 10-5M2 17.5l10 5 10-5"/></svg>Tout</button>
     </div>
-    <div class="stats">
-      <span id="score" title="Bonnes réponses">0 / 0</span>
-      <span id="streak" title="Série en cours">🔥 0</span>
-      <button id="statsBtn" title="Statistiques">📊 Stats</button>
-    </div>
-  </header>
-  <nav class="tools">
-    <button id="parcoursBtn">🧭 Parcours</button>
-    <button id="examBtn">🎓 Examen blanc</button>
-    <button id="defiBtn">🏆 Défi du jour</button>
-    <button id="prepaBtn" title="Série sur le terrain de votre prochain vol : fréquences, point d’entrée, ATIS, TAF, panne radio">✈️ Vol de demain</button>
-    <button id="rareBtn" title="Interception, détresse et urgence, panne radio, VFR spécial">🧯 Situations rares</button>
-    <button id="refreshBtn" title="10 minutes sur vos points faibles et les situations rares">🔁 Remise à niveau</button>
-    <button id="fichesBtn">📚 Fiches de cours</button>
-    <button id="glossBtn">📖 Glossaire FR ⇄ EN</button>
-    <span class="disp" role="group" aria-label="Affichage">
-      <label>Thème <select id="theme"><option value="auto">Auto</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label>
-      <button id="smaller" aria-label="Réduire la taille du texte">A−</button><span id="sizeVal" aria-live="polite">100 %</span><button id="bigger" aria-label="Agrandir la taille du texte">A+</button>
-    </span>
+    <button id="themeBtn" class="tb" title="Thème clair / sombre"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18zM12 3a9 9 0 0 0 0 18"/></svg><span>Thème</span></button>
+    <div id="clock" title="Heure UTC">--:--:-- UTC</div>
   </nav>
+
+  <aside id="panel" aria-label="Réglages">
+    <header class="brand">
+      <img class="logo" src="icon-192.png" alt="" width="38" height="38">
+      <div class="brand-txt">
+        <h1>Phraséo</h1>
+        <p class="sub">Radio VFR / IFR · français et anglais</p>
+      </div>
+      <button id="helpBtn" class="icon-btn" title="Aide : comment s’entraîner" aria-label="Aide">?</button>
+      <button id="collapse" class="icon-btn" title="Masquer le panneau" aria-label="Masquer le panneau">–</button>
+    </header>
+    <div id="panel-body">
+      <div id="hello" class="hello"></div>
+      <div class="quick">
+        <button class="main" data-click="#prepaBtn" title="Série sur le terrain de votre prochain vol"><b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0v5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg></b>Vol de demain</button>
+        <button id="rareBtn" title="Interception, détresse et urgence, panne radio, VFR spécial"><b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.5 20h19zM12 10v4.5M12 17.5v.01"/></svg></b>Situations rares</button>
+        <button id="refreshBtn" title="10 minutes sur vos points faibles et les situations rares"><b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg></b>Remise à niveau</button>
+      </div>
+      <div class="tool-row">
+        <button id="fichesBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Fiches de cours</button>
+        <button id="glossBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h9M7.5 3v2M5 5c.5 3.5 3 6.5 6 8M10 5c-.5 3.5-3 6.5-6 8M13 21l4-10 4 10M14.3 18h5.4"/></svg>Glossaire FR ⇄ EN</button>
+      </div>
+
+      <section class="settings">
+        <details class="sec" open>
+          <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H5a1 1 0 0 1-1-1zM20 15h-3v5h2a1 1 0 0 0 1-1z"/></svg>Série d’exercices</summary>
+          <fieldset class="seg"><legend>Langue</legend><div class="segs">
+            <input type="radio" name="lang" id="l-all" value="all" checked><label for="l-all">Toutes</label>
+            <input type="radio" name="lang" id="l-fr" value="fr"><label for="l-fr">FR</label>
+            <input type="radio" name="lang" id="l-en" value="en"><label for="l-en">EN</label>
+          </div></fieldset>
+          <fieldset class="seg"><legend>Contenu</legend><div class="segs">
+            <input type="radio" name="regle" id="r-all" value="all" checked><label for="r-all">VFR + IFR</label>
+            <input type="radio" name="regle" id="r-vfr" value="vfr"><label for="r-vfr">VFR</label>
+            <input type="radio" name="regle" id="r-ifr" value="ifr"><label for="r-ifr">IFR</label>
+            <input type="radio" name="regle" id="r-alpha" value="alpha"><label for="r-alpha">Alphabet OACI</label>
+            <input type="radio" name="regle" id="r-err" value="err"><label for="r-err">❌ Mes erreurs</label>
+            <input type="radio" name="regle" id="r-due" value="due"><label for="r-due">📅 À réviser</label>
+          </div></fieldset>
+          <fieldset class="seg"><legend>Mode</legend><div class="segs">
+            <input type="radio" name="mode" id="m-qcm" value="qcm" checked><label for="m-qcm">QCM</label>
+            <input type="radio" name="mode" id="m-ecrit" value="ecrit"><label for="m-ecrit">✍️ Écrit</label>
+            <input type="radio" name="mode" id="m-oral" value="oral"><label for="m-oral">🎤 Oral</label>
+            <input type="radio" name="mode" id="m-dictee" value="dictee"><label for="m-dictee" title="Écoutez un message long et notez-le en entier">📝 Dictée</label>
+            <input type="radio" name="mode" id="m-fautif" value="fautif"><label for="m-fautif" title="Un pilote collationne : trouvez s’il s’est trompé">🕵️ Pilote fautif</label>
+          </div></fieldset>
+          <fieldset class="seg"><legend>Niveau</legend><div class="segs">
+            <input type="radio" name="niv" id="n-1" value="1" checked><label for="n-1" title="Voix posée, radio claire, messages simples">Débutant</label>
+            <input type="radio" name="niv" id="n-2" value="2"><label for="n-2" title="Débit réel, souffle radio, messages combinés">Confirmé</label>
+            <input type="radio" name="niv" id="n-3" value="3"><label for="n-3" title="Débit réel, parasites, écoute seule imposée">Expert</label>
+            <input type="radio" name="niv" id="n-4" value="4"><label for="n-4" title="Débit réel, parasites forts, messages combinés, pièges radio toujours actifs (indicatifs proches, coupures)">Expert+</label>
+          </div></fieldset>
+          <label class="sujet">Sujet
+            <select id="sujet"><option value="all">Tous les sujets</option></select>
+          </label>
+        </details>
+
+        <details class="sec" open>
+          <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>Terrain et voix</summary>
+          <label class="sujet" title="Nom, piste et fréquences de l'AIP ; vent et QNH du dernier METAR">Terrain
+            <select id="terrain"><option value="">Fictif (Saint-Exémery)</option></select>
+          </label>
+          <label class="sujet" title="Accent des contrôleurs et pilotes en anglais (chaque voix réaliste se télécharge une fois, environ 60 Mo)">Accent en anglais
+            <select id="accent"><option value="gb">Britannique</option><option value="us">Américain</option><option value="sco">Écossais</option>
+              <option value="fr">Français (contrôleur français)</option><option value="mix">Varié (selon le poste)</option></select>
+          </label>
+          <label class="tog" title="Voix de synthèse neuronale passée dans un filtre radio VHF ; chaque voix est téléchargée une fois (environ 60 Mo)"><input type="checkbox" id="neural" checked> 🎙️ Voix réaliste (radio)</label>
+          <label class="tog"><input type="checkbox" id="ecoute"> 🎧 Écoute seule (message masqué)</label>
+        </details>
+
+        <details class="sec">
+          <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.9 19.1a10 10 0 0 1 0-14.2M19.1 4.9a10 10 0 0 1 0 14.2M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>Réalisme radio</summary>
+          <label class="tog"><input type="checkbox" id="chrono"> 🛫 Vol complet (ordre chronologique)</label>
+          <label class="tog" title="Indicatif, piste et code transpondeur changent à chaque série"><input type="checkbox" id="random" checked> 🎲 Valeurs aléatoires</label>
+          <label class="tog" title="Certains messages sont pour un autre avion : répondez « Pas pour moi »"><input type="checkbox" id="busy"> 📻 Fréquence encombrée</label>
+          <label class="tog" title="Après le premier échange, le contrôleur abrège votre indicatif et vous collationnez avec l’indicatif abrégé (F-CD) — Manuel DSNA p. 18, SERA.14055"><input type="checkbox" id="abbr" checked> 🔤 Indicatif abrégé dans mes réponses</label>
+          <label class="tog" title="La fin de certains messages est coupée : demandez « Répétez tout après… »"><input type="checkbox" id="cuts"> ✂️ Coupures radio</label>
+        </details>
+
+        <details class="sec">
+          <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Progression</summary>
+          <label class="tog" title="10 bonnes réponses d’affilée : niveau au-dessus ; 3 erreurs sur les 5 dernières : niveau en dessous"><input type="checkbox" id="adapt"> 📈 Niveau adaptatif</label>
+          <label class="tog" title="Le contrôleur part d’un débit lent et accélère à chaque bonne réponse ; les clairances s’allongent au fil de la série"><input type="checkbox" id="tempo"> 🏃 Débit progressif</label>
+        </details>
+
+        <details class="sec">
+          <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19 8 5l5 14M4.8 14h6.4M14 19l3.5-9 3.5 9M15.2 16h4.6"/></svg>Affichage</summary>
+          <label class="sujet">Thème
+            <select id="theme"><option value="auto">Automatique (selon l’appareil)</option><option value="light">Clair</option><option value="dark">Sombre</option></select>
+          </label>
+          <div class="size" role="group" aria-label="Taille du texte"><span>Taille du texte</span>
+            <button id="smaller" aria-label="Réduire la taille du texte">A−</button><span id="sizeVal" aria-live="polite">100 %</span><button id="bigger" aria-label="Agrandir la taille du texte">A+</button></div>
+        </details>
+      </section>
+
+      <p class="small-print">Phraséologie vérifiée sur le Manuel de phraséologie DSNA à l'usage de la CAG (10e édition, 15 avril 2023) et le
+        Règlement (UE) 923/2012 SERA (version consolidée du 1er mai 2025) ; la page ou l'article est indiqué sous chaque correction.
+        Terrains réels : AIP France (AD 2, AIRAC du 29/10/2026) et METAR officiels (aviationweather.gov). Sinon, terrains et fréquences fictifs. Outil d'entraînement : seuls les documents officiels en vigueur font foi.</p>
+      <figure class="sign"><img src="signature.jpg" width="150" height="102" alt="Insigne de Cyprien Agulhon, pilote : avion, montagne et océan dans un instrument de vol" loading="lazy"><figcaption>Conçu et réalisé par <b>Cyprien Agulhon</b></figcaption></figure>
+    </div>
+  </aside>
+
+  <main id="stage">
+    <div class="stage-top"><span id="score" title="Bonnes réponses">0 / 0</span><span id="streak" title="Série en cours">🔥 0</span></div>
+    <div class="bar" role="progressbar" aria-label="Progression de la série" aria-valuemin="0" aria-valuemax="100" id="bar"><div id="prog"></div></div>
+    <section id="card" class="card"></section>
+    <p class="muted keys">Raccourcis : <kbd>1</kbd>–<kbd>4</kbd> choisir · <kbd>Entrée</kbd> valider / suivant · <kbd>Espace</kbd> maintenu : parler (mode oral)</p>
+  </main>
+
+  <dialog id="aide" aria-labelledby="aideT">
+    <h2 id="aideT">Comment s’entraîner</h2>
+    <ul>
+      <li><b>Réglages</b> (panneau de gauche) : langue, contenu, mode (QCM, écrit, oral, dictée, pilote fautif), niveau, sujet, terrain et voix.</li>
+      <li>Répondez dans la carte radio au centre. Chaque correction indique la page du Manuel DSNA ou l’article SERA.</li>
+      <li><b>Vol de demain</b> prépare la radio de votre prochain terrain ; <b>Parcours</b>, <b>Examen</b>, <b>Défi du jour</b> et <b>Stats</b> sont dans la barre ; VFR / IFR / Tout changent le contenu de la série.</li>
+      <li>Clavier : <kbd>1</kbd>–<kbd>4</kbd> pour choisir, <kbd>Entrée</kbd> pour valider ou passer à la suite, <kbd>Espace</kbd> maintenu pour parler en mode oral.</li>
+    </ul>
+    <div class="row"><button class="primary" onclick="this.closest('dialog').close()">Fermer</button></div>
+    <button class="icon-btn dlg-x" aria-label="Fermer" onclick="this.closest('dialog').close()">✕</button>
+  </dialog>
 
   <dialog id="fiches" aria-labelledby="fichesT">
     <h2 id="fichesT">📚 Fiches de cours</h2>
@@ -42,6 +153,7 @@
     <div id="ficheBody"></div>
     <div class="row"><button class="primary" onclick="this.closest('dialog').close()">Fermer</button>
       <button class="printBtn">🖨️ Imprimer / PDF (fiches + glossaire)</button></div>
+    <button class="icon-btn dlg-x" aria-label="Fermer" onclick="this.closest('dialog').close()">✕</button>
   </dialog>
 
   <dialog id="glossaire" aria-labelledby="glossT">
@@ -52,6 +164,7 @@
     <div id="glossBody" aria-live="polite"></div>
     <div class="row"><button class="primary" onclick="this.closest('dialog').close()">Fermer</button>
       <button class="printBtn">🖨️ Imprimer / PDF</button></div>
+    <button class="icon-btn dlg-x" aria-label="Fermer" onclick="this.closest('dialog').close()">✕</button>
   </dialog>
 
   <dialog id="parcours" aria-labelledby="parcoursT">
@@ -60,6 +173,7 @@
       (selon la langue choisie).</p>
     <ol id="parcoursBody" class="lecons"></ol>
     <div class="row"><button class="primary" onclick="this.closest('dialog').close()">Fermer</button></div>
+    <button class="icon-btn dlg-x" aria-label="Fermer" onclick="this.closest('dialog').close()">✕</button>
   </dialog>
 
   <dialog id="prepa" aria-labelledby="prepaTi">
@@ -68,6 +182,7 @@
     <div class="row"><label>Terrain <select id="prepaT"></select></label></div>
     <div class="row"><label>Arrivée le <input type="date" id="prepaD"></label> <label>à <input type="time" id="prepaH" value="10:00"> UTC</label></div>
     <div class="row"><button class="primary" id="prepaGo">Préparer</button><button onclick="this.closest('dialog').close()">Annuler</button></div>
+    <button class="icon-btn dlg-x" aria-label="Fermer" onclick="this.closest('dialog').close()">✕</button>
   </dialog>
 
   <dialog id="stats" aria-labelledby="statsT">
@@ -81,69 +196,9 @@
       <input id="importFile" type="file" accept="application/json,.json" hidden>
       <button id="reset">Réinitialiser</button>
     </div>
+    <button class="icon-btn dlg-x" aria-label="Fermer" autofocus onclick="this.closest('dialog').close()">✕</button>
   </dialog>
 
-  <main>
-    <section class="settings">
-      <fieldset class="seg"><legend>Langue</legend>
-        <input type="radio" name="lang" id="l-all" value="all" checked><label for="l-all">Toutes</label>
-        <input type="radio" name="lang" id="l-fr" value="fr"><label for="l-fr">FR</label>
-        <input type="radio" name="lang" id="l-en" value="en"><label for="l-en">EN</label>
-      </fieldset>
-      <fieldset class="seg"><legend>Thème</legend>
-        <input type="radio" name="regle" id="r-all" value="all" checked><label for="r-all">VFR + IFR</label>
-        <input type="radio" name="regle" id="r-vfr" value="vfr"><label for="r-vfr">VFR</label>
-        <input type="radio" name="regle" id="r-ifr" value="ifr"><label for="r-ifr">IFR</label>
-        <input type="radio" name="regle" id="r-alpha" value="alpha"><label for="r-alpha">Alphabet OACI</label>
-        <input type="radio" name="regle" id="r-err" value="err"><label for="r-err">❌ Mes erreurs</label>
-        <input type="radio" name="regle" id="r-due" value="due"><label for="r-due">📅 À réviser</label>
-      </fieldset>
-      <fieldset class="seg"><legend>Mode</legend>
-        <input type="radio" name="mode" id="m-qcm" value="qcm" checked><label for="m-qcm">QCM</label>
-        <input type="radio" name="mode" id="m-ecrit" value="ecrit"><label for="m-ecrit">✍️ Écrit</label>
-        <input type="radio" name="mode" id="m-oral" value="oral"><label for="m-oral">🎤 Oral</label>
-        <input type="radio" name="mode" id="m-dictee" value="dictee"><label for="m-dictee" title="Écoutez un message long et notez-le en entier">📝 Dictée</label>
-        <input type="radio" name="mode" id="m-fautif" value="fautif"><label for="m-fautif" title="Un pilote collationne : trouvez s’il s’est trompé">🕵️ Pilote fautif</label>
-      </fieldset>
-      <fieldset class="seg"><legend>Niveau</legend>
-        <input type="radio" name="niv" id="n-1" value="1" checked><label for="n-1" title="Voix posée, radio claire, messages simples">Débutant</label>
-        <input type="radio" name="niv" id="n-2" value="2"><label for="n-2" title="Débit réel, souffle radio, messages combinés">Confirmé</label>
-        <input type="radio" name="niv" id="n-3" value="3"><label for="n-3" title="Débit réel, parasites, écoute seule imposée">Expert</label>
-        <input type="radio" name="niv" id="n-4" value="4"><label for="n-4" title="Débit réel, parasites forts, messages combinés, pièges radio toujours actifs (indicatifs proches, coupures)">Expert+</label>
-      </fieldset>
-      <label class="sujet">Sujet
-        <select id="sujet"><option value="all">Tous les sujets</option></select>
-      </label>
-      <label class="sujet" title="Accent des contrôleurs et pilotes en anglais (chaque voix réaliste se télécharge une fois, environ 60 Mo)">Accent en anglais
-        <select id="accent"><option value="gb">Britannique</option><option value="us">Américain</option><option value="sco">Écossais</option>
-          <option value="fr">Français (contrôleur français)</option><option value="mix">Varié (selon le poste)</option></select>
-      </label>
-      <label class="sujet" title="Nom, piste et fréquences de l'AIP ; vent et QNH du dernier METAR">Terrain
-        <select id="terrain"><option value="">Fictif (Saint-Exémery)</option></select>
-      </label>
-      <div class="toggles">
-        <label class="tog" title="Voix de synthèse neuronale passée dans un filtre radio VHF ; chaque voix est téléchargée une fois (environ 60 Mo)"><input type="checkbox" id="neural" checked> 🎙️ Voix réaliste (radio)</label>
-        <label class="tog"><input type="checkbox" id="ecoute"> 🎧 Écoute seule (message masqué)</label>
-        <label class="tog"><input type="checkbox" id="chrono"> 🛫 Vol complet (ordre chronologique)</label>
-        <label class="tog" title="Indicatif, piste et code transpondeur changent à chaque série"><input type="checkbox" id="random" checked> 🎲 Valeurs aléatoires</label>
-        <label class="tog" title="Certains messages sont pour un autre avion : répondez « Pas pour moi »"><input type="checkbox" id="busy"> 📻 Fréquence encombrée</label>
-        <label class="tog" title="Après le premier échange, le contrôleur abrège votre indicatif et vous collationnez avec l’indicatif abrégé (F-CD) — Manuel DSNA p. 18, SERA.14055"><input type="checkbox" id="abbr" checked> 🔤 Indicatif abrégé dans mes réponses</label>
-        <label class="tog" title="La fin de certains messages est coupée : demandez « Répétez tout après… »"><input type="checkbox" id="cuts"> ✂️ Coupures radio</label>
-        <label class="tog" title="10 bonnes réponses d’affilée : niveau au-dessus ; 3 erreurs sur les 5 dernières : niveau en dessous"><input type="checkbox" id="adapt"> 📈 Niveau adaptatif</label>
-        <label class="tog" title="Le contrôleur part d’un débit lent et accélère à chaque bonne réponse ; les clairances s’allongent au fil de la série"><input type="checkbox" id="tempo"> 🏃 Débit progressif</label>
-      </div>
-    </section>
-
-    <div class="bar" role="progressbar" aria-label="Progression de la série" aria-valuemin="0" aria-valuemax="100" id="bar"><div id="prog"></div></div>
-    <section id="card" class="card"></section>
-    <p class="muted keys">Raccourcis : <kbd>1</kbd>–<kbd>4</kbd> choisir · <kbd>Entrée</kbd> valider / suivant</p>
-  </main>
-
-  <footer class="muted">
-    Phraséologie vérifiée sur le Manuel de phraséologie DSNA à l'usage de la CAG (10e édition, 15 avril 2023) et le
-    Règlement (UE) 923/2012 SERA (version consolidée du 1er mai 2025) ; la page ou l'article est indiqué sous chaque correction.
-    Terrains réels : AIP France (AD 2, AIRAC du 29/10/2026) et METAR officiels (aviationweather.gov). Sinon, terrains et fréquences fictifs. Outil d'entraînement : seuls les documents officiels en vigueur font foi.
-  </footer>
   <div id="print" aria-hidden="true"></div>
 
   <script src="match.js?v=15"></script>
