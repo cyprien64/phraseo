@@ -216,6 +216,14 @@ Le Doc 9432 de l'OACI (payant) n'a pas été utilisé. Édition du manuel DSNA v
 **Outil d'entraînement : seuls les documents officiels en vigueur font foi.** Vérifier qu'une édition plus récente
 du manuel n'est pas parue (site du SIA ou du ministère).
 
+## Lancer, tester, contribuer
+- **Lancer en local** : aucune installation. Servir le dossier avec un petit serveur (par exemple `python3 -m http.server 8000`,
+  puis http://localhost:8000) ; le micro et le mode hors ligne demandent `localhost` ou HTTPS, pas un fichier ouvert directement.
+- **Tester** : `node test.js` (Node 18 ou plus, rien à installer). Le test vérifie que chaque réponse de référence est acceptée,
+  que chaque mauvais choix du QCM est refusé, et les règles de réalisme. Il tourne aussi tout seul sur chaque pull request
+  (workflow `.github/workflows/tests.yml`, onglet *Actions*).
+- **Licence** : [MIT](LICENSE). Les exercices sont un outil d'entraînement : seuls les documents officiels font foi.
+
 ## Ajouter des exercices
 Éditer `data.js` (le format est décrit en haut du fichier), puis vérifier : `node test.js`.
 
