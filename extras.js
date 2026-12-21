@@ -17,39 +17,7 @@ function applyUi() {
 $('#theme').addEventListener('change', e => { ui.theme = e.target.value; applyUi(); });
 $('#smaller').addEventListener('click', () => { ui.size -= 2; applyUi(); });
 $('#bigger').addEventListener('click', () => { ui.size += 2; applyUi(); });
-// bouton Thème de la barre : bascule clair ⇄ sombre à partir du thème affiché (« Automatique » reste dans Affichage)
-$('#themeBtn').addEventListener('click', () => {
-  const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  ui.theme = dark ? 'light' : 'dark'; applyUi();
-});
 applyUi();
-
-// ── Disposition du site Aéro Météo : panneau des réglages, raccourcis de la barre, horloge UTC, accueil ──
-const uiPanel = $('#panel');
-// sans choix de l'utilisateur, le CSS ouvre le panneau sur grand écran et le ferme ailleurs ; « open » / « collapsed » forcent
-const panelShown = () => getComputedStyle(uiPanel).display !== 'none';
-const panelSync = () => { const on = panelShown(); $('#panelBtn').classList.toggle('on', on); $('#panelBtn').setAttribute('aria-expanded', on); };
-const setPanel = show => { uiPanel.classList.toggle('open', show); uiPanel.classList.toggle('collapsed', !show); panelSync(); };
-$('#panelBtn').addEventListener('click', () => setPanel(!panelShown()));
-$('#collapse').addEventListener('click', () => setPanel(false));
-matchMedia('(min-width: 1100px)').addEventListener('change', panelSync); panelSync();
-$('#helpBtn').addEventListener('click', () => $('#aide').showModal());
-// gros boutons et VFR / IFR / Tout : reprennent un bouton ou un choix existant (mêmes réglages, même série)
-$$('[data-click]').forEach(b => b.addEventListener('click', () => $(b.dataset.click).click()));
-const presetSync = () => $$('#presets button').forEach(b => b.classList.toggle('on', $(b.dataset.click).checked));
-$$('input[name=regle]').forEach(i => i.addEventListener('change', presetSync)); presetSync();
-const clockTick = () => { $('#clock').textContent = new Date().toISOString().slice(11, 19) + ' UTC'; };
-clockTick(); setInterval(clockTick, 1000);
-function greet() {
-  const n = new Date(), h = n.getHours();
-  // jours de calendrier depuis le dernier entraînement (Math.round : changement d'heure)
-  const j = extra.last ? Math.round((new Date(n.toDateString()) - new Date(new Date(extra.last).toDateString())) / 864e5) : null;
-  $('#hello').innerHTML = `<b>${h < 5 || h >= 18 ? 'Bonsoir' : h < 12 ? 'Bonjour' : 'Bon après-midi'}</b>
-    <span>${n.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</span>
-    ${j === null ? '' : `<span>Dernier entraînement : ${j <= 0 ? 'aujourd’hui' : j === 1 ? 'hier' : `il y a ${j} jours`}</span>`}
-    <span class="hello-warn">Outil d’entraînement : seuls les documents officiels en vigueur font foi.</span>`;
-}
-greet(); setInterval(greet, 60e3);
 
 // ── Sauvegarde : export / import d'un fichier, pour changer d'appareil sans compte ──
 function exportProgress() {
