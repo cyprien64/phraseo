@@ -30,6 +30,8 @@
     <button id="refreshBtn" title="10 minutes sur vos points faibles et les situations rares">🔁 Remise à niveau</button>
     <button id="fichesBtn">📚 Fiches de cours</button>
     <button id="glossBtn">📖 Glossaire FR ⇄ EN</button>
+    <button id="classeBtn" title="Lien à envoyer aux élèves : la même série, dans le même ordre, pour tous">👥 Série de classe</button>
+    <button id="tourBtn" title="Revoir la visite guidée du site">❓ Visite guidée</button>
     <span class="disp" role="group" aria-label="Affichage">
       <label>Thème <select id="theme"><option value="auto">Auto</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label>
       <button id="smaller" aria-label="Réduire la taille du texte">A−</button><span id="sizeVal" aria-live="polite">100 %</span><button id="bigger" aria-label="Agrandir la taille du texte">A+</button>
@@ -68,14 +70,28 @@
     <div class="row"><label>Terrain <select id="prepaT"></select></label></div>
     <div class="row"><label>Arrivée le <input type="date" id="prepaD"></label> <label>à <input type="time" id="prepaH" value="10:00"> UTC</label></div>
     <div class="row"><button class="primary" id="prepaGo">Préparer</button><button onclick="this.closest('dialog').close()">Annuler</button></div>
+    <p class="muted"><a id="prepaMeteo" href="https://cyprien64.github.io/aero-meteo-webcams-ouest/map.html" target="_blank" rel="noopener">🌦️ Préparer ce vol sur Aéro Météo</a> (météo, NOTAM, route : même terrain d’arrivée et même heure)</p>
+  </dialog>
+
+  <dialog id="classe" aria-labelledby="classeT">
+    <h2 id="classeT">👥 Série de classe</h2>
+    <p class="muted">Envoyez ce lien à vos élèves : avec les réglages actuels (langue, thème, mode, niveau, sujet, terrain, options), chacun reçoit les mêmes exercices dans le même ordre. Les questions ratées de chacun ne sont pas ajoutées.</p>
+    <div class="row"><input id="classeUrl" type="text" readonly aria-label="Lien de la série de classe"><button id="classeCopy">📋 Copier</button></div>
+    <div class="row"><button class="primary" onclick="this.closest('dialog').close()">Fermer</button></div>
   </dialog>
 
   <dialog id="stats" aria-labelledby="statsT">
     <h2 id="statsT">📊 Mes statistiques</h2>
     <p class="muted">Enregistré sur cet appareil uniquement.</p>
     <div id="statsBody"></div>
+    <h3>🗣️ Mention de compétences linguistiques (FCL.055)</h3>
+    <div class="row"><label>Niveau <select id="fclNiv"><option value="">—</option><option value="4">4 (opérationnel)</option><option value="5">5 (avancé)</option><option value="6">6 (expert)</option></select></label>
+      <label>Date de validité inscrite sur la licence <input type="date" id="fclDate"></label></div>
+    <p id="fclOut" aria-live="polite"></p>
+    <p class="src">Règlement (UE) n° 1178/2011, annexe I (Part-FCL), FCL.055 c) — version consolidée du 30/04/2026 : la mention est réévaluée tous les 4 ans au niveau 4, tous les 6 ans au niveau 5, pas de réévaluation au niveau 6. La date inscrite sur votre licence fait foi ; rappel du site 3 mois avant.</p>
     <div class="row">
       <button class="primary" onclick="this.closest('dialog').close()">Fermer</button>
+      <button id="progPrint">🖨️ Fiche de progression</button>
       <button id="exportBtn">💾 Exporter ma progression</button>
       <button id="importBtn">📂 Importer</button>
       <input id="importFile" type="file" accept="application/json,.json" hidden>
@@ -121,6 +137,7 @@
       <label class="sujet" title="Nom, piste et fréquences de l'AIP ; vent et QNH du dernier METAR">Terrain
         <select id="terrain"><option value="">Fictif (Saint-Exémery)</option></select>
       </label>
+      <div id="recent" class="recent" aria-label="Terrains récents"></div>
       <div class="toggles">
         <label class="tog" title="Voix de synthèse neuronale passée dans un filtre radio VHF ; chaque voix est téléchargée une fois (environ 60 Mo)"><input type="checkbox" id="neural" checked> 🎙️ Voix réaliste (radio)</label>
         <label class="tog"><input type="checkbox" id="ecoute"> 🎧 Écoute seule (message masqué)</label>

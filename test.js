@@ -307,3 +307,14 @@ console.log('ATIS station automatique OK');
   const titres = L.parcours(QUESTIONS, {}).map(l => l.titre);
   assert(titres.includes('Imprévus en vol') && titres.includes('Interception'));
   console.log('niveau, éléments, imprévus, interception OK'); }
+
+// Lot 8 : série de classe — même graine, même tirage ; graines différentes, tirages différents
+{ const { seeded } = require('./learn.js');
+  const a = seeded(12345), b = seeded(12345), c = seeded(54321);
+  const A = Array.from({ length: 50 }, a), B = Array.from({ length: 50 }, b), C = Array.from({ length: 50 }, c);
+  assert.deepStrictEqual(A, B, 'même graine : même suite');
+  assert.notDeepStrictEqual(A, C, 'graines différentes : suites différentes');
+  assert(A.every(x => x >= 0 && x < 1), 'tirage dans [0, 1[');
+  const melange = r => [...Array(20).keys()].sort(() => r() - 0.5).join(',');
+  assert.strictEqual(melange(seeded(7)), melange(seeded(7)), 'même ordre de série pour toute la classe');
+  console.log('série de classe OK'); }

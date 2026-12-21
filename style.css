@@ -182,3 +182,21 @@ dialog h3 { margin: 16px 0 6px; font-size: 1rem; }
 
 .comeback { margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; background: var(--card, transparent); border: 1px solid #d97706; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .fb .adapt { font-weight: 600; color: #d97706; }
+
+/* terrains récents, série de classe, visite guidée, fiche de progression */
+.recent { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+.recent:empty { display: none; }
+.recent button { border-radius: 99px; padding: 4px 10px; font-size: .8rem; }
+#classeUrl { flex: 1; min-width: 200px; font: inherit; font-size: .85rem; color: var(--fg); background: var(--pilot); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+#fclOut.warn, #fclOut .warn { font-weight: 600; }
+#tour-hl { position: fixed; z-index: 50; border-radius: 12px; box-shadow: 0 0 0 9999px rgba(0, 8, 20, .6); outline: 3px solid var(--accent); pointer-events: none; transition: all .25s; }
+#tour-bub { position: fixed; z-index: 51; width: min(320px, calc(100vw - 24px)); background: var(--card); color: var(--fg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+#tour-bub b { display: block; margin-bottom: 4px; }
+#tour-bub .row { justify-content: space-between; }
+@media print {
+  #print button { display: none; }
+  #print .meter { width: 120px; height: 8px; border: 1px solid #999; }
+  #print .meter div { height: 100%; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #print .badge { display: inline-block; border: 1px solid #999; padding: 2pt 4pt; margin: 2pt; }
+  #print .obs { border: 1px solid #999; height: 5cm; }
+}

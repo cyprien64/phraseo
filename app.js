@@ -120,6 +120,7 @@ function rarePool() {
 }
 
 function start(sess = null) {
+  if (sess) leaveClasse(); // examen, défi, parcours… : on quitte la série de classe
   session = sess; clearInterval(timer);
   const r = val('regle'), m = modeNow(), chrono = !session && $('#chrono').checked, su = $('#sujet').value;
   if (session?.type === 'defi') pool = dailyPick(QUESTIONS, today(), 10); // identique pour tout le monde
@@ -149,7 +150,7 @@ function start(sess = null) {
       && (!chrono || r === 'alpha' || r === 'err' || q.st) && (q.niv || 1) <= +val('niv'));
     if (su === 'nav' && r !== 'err' && r !== 'due') pool.sort(navOrder);
     else if (!chrono) {
-      if (r !== 'err' && r !== 'due') pool = pool.concat(pool.filter(isErr)); // les questions ratées reviennent deux fois plus souvent
+      if (r !== 'err' && r !== 'due' && !classe) pool = pool.concat(pool.filter(isErr)); // les questions ratées reviennent deux fois plus souvent (pas en série de classe : même série pour tous)
       pool.sort(() => Math.random() - 0.5);
       if ($('#tempo').checked) { const n = q => words(q.atc || q.q || q.ctx || ''); pool.sort((a, b) => n(a) - n(b)); } // clairances de plus en plus longues
     }
@@ -1259,14 +1260,14 @@ document.addEventListener('keyup', e => {
 });
 $('#sujet').insertAdjacentHTML('beforeend', Object.entries(SUJETS).map(([k, v]) => `<option value="${k}">${v}</option>`).join(''));
 $('#terrain').insertAdjacentHTML('beforeend', TERRAINS.map(t => `<option value="${t.icao}">${t.nom} (${t.icao})</option>`).join(''));
-$$('.settings input, #sujet, #terrain').forEach(i => i.addEventListener('change', () => start()));
+$$('.settings input, #sujet, #terrain').forEach(i => i.addEventListener('change', () => { leaveClasse(); start(); }));
 $('#statsBtn').addEventListener('click', showStats);
 $('#parcoursBtn').addEventListener('click', showParcours);
 fetch('taf.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).then(j => { TAF = Array.isArray(j) ? j : []; }).catch(() => {});
 // mode hors ligne : application installable (sw.js)
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 fetch('traffic.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(j => { TRAFFIC = j; }).catch(() => {});
-fetch('metar.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).then(j => { METAR = j; if ($('#terrain').value) start(); }).catch(() => {});
+fetch('metar.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).then(j => { METAR = j; if ($('#terrain').value) (classe ? startClasse : start)(); }).catch(() => {});
 $('#examBtn').addEventListener('click', () => {
   if (confirm(`Examen blanc : ${EXAM_N} questions en QCM, ${EXAM_MIN} minutes, réussite à ${EXAM_OK} %, correction à la fin. Commencer ?`)) start({ type: 'exam' });
 });
@@ -1295,10 +1296,39 @@ $('#reset').addEventListener('click', () => {
   if (!confirm('Effacer toute votre progression enregistrée sur cet appareil ?')) return;
   prog = {}; extra = {}; save(); errCount(); $('#stats').close(); start();
 });
+// série de classe : un lien (?classe=graine&lang=…) donne à toute la classe les mêmes exercices, dans le même ordre
+let classe = null;
+const CLASSE_OPTS = ['chrono', 'random', 'busy', 'abbr', 'cuts', 'ecoute', 'tempo', 'adapt'];
+function startClasse() { const rnd = Math.random; Math.random = seeded(classe); try { start(); } finally { Math.random = rnd; } }
+function leaveClasse() { classe = null; $('#classeNote')?.remove(); }
+function classeUrl() {
+  const p = new URLSearchParams({ classe: Math.floor(Math.random() * 36 ** 6).toString(36) });
+  ['lang', 'regle', 'mode', 'niv'].forEach(n => p.set(n, val(n)));
+  if (['err', 'due'].includes(val('regle'))) p.set('regle', 'all'); // erreurs et révisions : propres à chaque élève
+  ['sujet', 'terrain'].forEach(k => p.set(k, $('#' + k).value));
+  p.set('o', CLASSE_OPTS.filter(k => $('#' + k).checked).join('.'));
+  return location.origin + location.pathname + '?' + p;
+}
+function openClasse() {
+  const p = new URLSearchParams(location.search), g = p.get('classe');
+  if (!g || !/^[a-z0-9]{1,12}$/.test(g)) return false;
+  // le lien vient de l'extérieur : seules les valeurs qui existent déjà dans la page sont reprises
+  ['lang', 'regle', 'mode', 'niv'].forEach(n => { const i = $$(`input[name=${n}]`).find(x => x.value === p.get(n)); if (i) i.checked = true; });
+  ['sujet', 'terrain'].forEach(k => { const el = $('#' + k); if ([...el.options].some(o => o.value === p.get(k))) el.value = p.get(k); });
+  if (p.has('o')) { const on = p.get('o').split('.'); CLASSE_OPTS.forEach(k => { $('#' + k).checked = on.includes(k); }); }
+  if (['err', 'due'].includes(val('regle'))) $('#r-all').checked = true; // erreurs et révisions : propres à chaque élève
+  classe = parseInt(g, 36) || 1;
+  $('#card').insertAdjacentHTML('beforebegin', '<p class="comeback" id="classeNote">👥 Série de classe : les mêmes exercices, dans le même ordre, pour tous ceux qui ont ce lien. Changer un réglage quitte la série.</p>');
+  startClasse(); return true;
+}
+$('#classeBtn').addEventListener('click', () => { $('#classeUrl').value = classeUrl(); $('#classeCopy').textContent = '📋 Copier'; $('#classe').showModal(); $('#classeUrl').select(); });
+$('#classeCopy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('#classeUrl').value); $('#classeCopy').textContent = '✅ Copié'; } catch { $('#classeUrl').select(); }
+});
 // q.nav : les étapes de la navigation reprennent des exercices de base mot pour mot, elles ont leur propre progression
 QUESTIONS.forEach(q => { q.id = hash([q.lang, q.regle, q.atc, q.q, q.ctx, ...(q.nav ? [q.nav] : [])].join('|')).toString(36); });
 errCount();
-start();
+openClasse() || start();
 { const gap = extra.last ? Math.floor((Date.now() - extra.last) / DAY) : 0;
   if (gap >= 21) { // remise à niveau proposée après 3 semaines sans s'entraîner (règle du site)
     $('#card').insertAdjacentHTML('beforebegin', `<p class="comeback" id="comeback">👋 Dernier entraînement il y a ${gap} jours.
