@@ -1,6 +1,17 @@
 // Auto-test de la correction : `node test.js`
 const assert = require('assert');
 const { normalize, check, ICAO } = require('./match.js');
+const { read: readVol, escapeHTML: escapeVolHTML } = require('./vol.js');
+const volLink = value => '#vol=' + Buffer.from(JSON.stringify(value)).toString('base64url');
+const volData = { v: 1, titre: 'Pau → Biarritz', messages: [{ phase: 'Roulage · 14:00Z', freq: '118.700', texte: 'Biarritz Tour, F-HAFF, DR400, …' }] };
+assert.deepStrictEqual(readVol(volLink(volData)), { present: true, data: volData }, 'lien de vol UTF-8');
+assert.strictEqual(readVol(volLink(volData).slice(0, -4)).data, null, 'lien coupé');
+assert.strictEqual(readVol(volLink({ ...volData, messages: Array(61).fill(volData.messages[0]) })).data, null, '60 messages au plus');
+assert(readVol(volLink({ ...volData, messages: [{ ...volData.messages[0], texte: 'x'.repeat(400) }] })).data, '400 caractères acceptés');
+assert.strictEqual(readVol(volLink({ ...volData, messages: [{ ...volData.messages[0], texte: 'x'.repeat(401) }] })).data, null, '401 caractères refusés');
+const htmlVol = { ...volData, messages: [{ ...volData.messages[0], texte: '<img src=x onerror=alert(1)>' }] };
+assert(!escapeVolHTML(readVol(volLink(htmlVol)).data.messages[0].texte).includes('<img'), 'le HTML reçu reste du texte');
+console.log('fiche de vol OK');
 
 const exp = ["Descending altitude 3000 feet QNH 1013, F-GBCD"];
 assert(check("Descending altitude 3000 feet QNH 1013, F-GBCD", exp).pass);

@@ -193,6 +193,12 @@ dialog h3 { margin: 16px 0 6px; font-size: 1rem; }
 #tour-bub { position: fixed; z-index: 51; width: min(320px, calc(100vw - 24px)); background: var(--card); color: var(--fg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
 #tour-bub b { display: block; margin-bottom: 4px; }
 #tour-bub .row { justify-content: space-between; }
+.vol-error, .vol-reminder { margin: 10px 20px; padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); }
+.vol-error { border: 1px solid var(--ko); }
+.vol-title, .vol-label { display: block; margin: 16px 20px 6px; }
+.vol-review { margin: 8px 20px; padding-left: 24px; }
+.vol-review li { margin-bottom: 10px; }
+.vol-mode nav.tools, .vol-mode .settings, .vol-mode #bar, .vol-mode .keys, .vol-mode header .stats, .vol-mode footer { display: none; }
 @media print {
   #print button { display: none; }
   #print .meter { width: 120px; height: 8px; border: 1px solid #999; }

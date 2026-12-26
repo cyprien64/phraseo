@@ -1006,6 +1006,16 @@ function listenMic() {
   startRecording();
 }
 
+function listenVol(onResult, onError) {
+  if (!SR) return;
+  const rec = new SR();
+  rec.lang = 'fr-FR';
+  rec.onresult = e => { onResult(e.results[0][0].transcript); rec.stop(); };
+  rec.onerror = e => onError(`Erreur micro : ${e.error}`);
+  rec.start();
+  return () => rec.stop();
+}
+
 // ── Enregistrement de sa propre voix (mode oral), pour la réécouter à côté du message du contrôleur ──
 // L'enregistrement reste dans la page : rien n'est envoyé ni sauvegardé.
 let mediaRec = null, myAudio = null;
@@ -1328,10 +1338,18 @@ $('#classeCopy').addEventListener('click', async () => {
 // q.nav : les étapes de la navigation reprennent des exercices de base mot pour mot, elles ont leur propre progression
 QUESTIONS.forEach(q => { q.id = hash([q.lang, q.regle, q.atc, q.q, q.ctx, ...(q.nav ? [q.nav] : [])].join('|')).toString(36); });
 errCount();
-openClasse() || start();
-{ const gap = extra.last ? Math.floor((Date.now() - extra.last) / DAY) : 0;
-  if (gap >= 21) { // remise à niveau proposée après 3 semaines sans s'entraîner (règle du site)
-    $('#card').insertAdjacentHTML('beforebegin', `<p class="comeback" id="comeback">👋 Dernier entraînement il y a ${gap} jours.
-      <button class="primary" id="comebackGo">🔁 Remise à niveau (10 min)</button></p>`);
-    $('#comebackGo').addEventListener('click', () => { $('#comeback').remove(); start({ type: 'refresh' }); });
-  } }
+const volLink = window.PhraseoVol?.read(location.hash);
+if (volLink?.present && volLink.data) {
+  window.PhraseoVol.start($('#card'), volLink.data, {
+    check, diffWords, listen: SR ? listenVol : null, speak: text => play([{ text, lang: 'fr', st: 'Phraséo' }]),
+  });
+} else {
+  if (volLink?.present) window.PhraseoVol.showError($('#card'));
+  openClasse() || start();
+  { const gap = extra.last ? Math.floor((Date.now() - extra.last) / DAY) : 0;
+    if (gap >= 21) { // remise à niveau proposée après 3 semaines sans s'entraîner (règle du site)
+      $('#card').insertAdjacentHTML('beforebegin', `<p class="comeback" id="comeback">👋 Dernier entraînement il y a ${gap} jours.
+        <button class="primary" id="comebackGo">🔁 Remise à niveau (10 min)</button></p>`);
+      $('#comebackGo').addEventListener('click', () => { $('#comeback').remove(); start({ type: 'refresh' }); });
+    } }
+}
