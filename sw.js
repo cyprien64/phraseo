@@ -3,7 +3,7 @@
 // Bibliothèques de la voix réaliste (CDN, versions figées) : copie d'abord. Les modèles de voix sont gardés par
 // tts-worker.js (cache « phraseo-voix-v2 ») et ne passent pas par ici.
 const CACHE = 'phraseo-site-dev'; // version remplacée à chaque déploiement (.github/workflows/pages.yml)
-const CORE = ['./', 'index.html', 'style.css', 'match.js', 'realism.js', 'data.js', 'data-plus.js', 'data-lot2.js', 'data-lot3.js',
+const CORE = ['./', 'index.html', 'style.css', 'match.js', 'vol.js', 'realism.js', 'data.js', 'data-plus.js', 'data-lot2.js', 'data-lot3.js',
   'courses.js', 'learn.js', 'app.js', 'extras.js', 'tts-worker.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 const CDN = /^https:\/\/(cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com)\//;
 
